@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>집수정 실시간 모니터링</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div id="live-drainage-console">
+  <header class="oc-top"><div class="oc-brand"><span>배수설비 모니터링</span></div><div class="oc-top-right"><span class="oc-demo" id="lm-connection">연결 대기</span><span>조회 전용</span></div></header>
+  <div class="oc-crumb"><span>설비 감시 &nbsp; / &nbsp; 집수정 01</span><span>11월 5일 실험 기준 · 표시 범위 0–5 cm · 수위는 센서 추정값</span></div>
+  <div class="oc-shell">
+    <aside class="oc-tree" aria-label="설비 선택"><div class="oc-tree-title">설비 탐색</div><div class="oc-tree-root">집수정 01</div><button type="button" class="cursor-interaction" data-point="LT-01" aria-pressed="true">수위 센서<small>LT-01 · 아날로그 계측</small></button><button type="button" class="cursor-interaction" data-point="P-01" aria-pressed="false">배수펌프 A<small>P-01 · 보드 출력</small></button><button type="button" class="cursor-interaction" data-point="P-02" aria-pressed="false">유입펌프 B<small>P-02 · 보드 출력</small></button><div class="oc-tree-foot"><span>수집 상태</span><p id="lm-source">입력 연결 대기</p><p id="lm-sensor-state">센서 값 미수신</p><p id="lm-protocol">CSV 형식 —</p></div></aside>
+    <main class="oc-main">
+      <div class="oc-heading"><div><h2>집수정 01</h2><div class="oc-tagline">실시간 수위 · 펌프 출력 · 계측 상태</div></div><span class="oc-tagline" id="lm-updated">마지막 센서 수신 —</span></div>
+      <nav class="oc-tabs" role="tablist" aria-label="감시 화면"><button type="button" class="oc-tab cursor-interaction" data-view="overview" id="lm-tab-overview" aria-selected="true" aria-controls="lm-overview">실시간 감시</button><button type="button" class="oc-tab cursor-interaction" data-view="events" id="lm-tab-events" aria-selected="false" aria-controls="lm-events">운전 기록</button><button type="button" class="oc-tab cursor-interaction" data-view="connection" id="lm-tab-connection" aria-selected="false" aria-controls="lm-connection-panel">계측·연결</button></nav>
+      <div class="lm-context"><span>제어 방식 <strong id="lm-method">—</strong></span><span>유입 조건 <strong id="lm-scenario">—</strong></span><span>장치 단계 <strong id="lm-phase">—</strong></span><span>경과 <strong id="lm-elapsed">—</strong></span></div>
+      <div class="oc-alertbar" id="lm-alert" aria-live="polite"><span class="oc-severity" id="lm-severity"><span class="oc-dot"></span>대기</span><span class="oc-alert-text" id="lm-alert-text">장치 데이터를 기다리고 있습니다.</span><span class="oc-alert-count" id="lm-age">미수신</span></div>
+      <div id="lm-overview" role="tabpanel" aria-labelledby="lm-tab-overview">
+        <section class="oc-upper"><div class="oc-box"><div class="oc-boxhead"><h3>설비 계통도</h3><small id="lm-reading-label">유효 수위 없음</small></div><svg class="oc-process" id="lm-process" role="img" aria-label="집수정 수위와 유입·배수 펌프의 실제 수신 상태"></svg><div class="oc-caption">펌프 표시는 보드 PWM 보고값 기준입니다. 회전·토출 유량 피드백은 미구성입니다.</div></div><div class="oc-box"><div class="oc-boxhead"><h3>계측·장치 상세</h3><small>선택 설비</small></div><div class="oc-point-title"><span class="oc-point-tag" id="lm-point-tag">LT-01</span><small id="lm-point-name">수위 센서</small></div><table class="oc-point-table" aria-label="수신된 계측 및 출력 값"><tbody id="lm-point-rows"></tbody></table><div class="lm-detail-note" id="lm-detail-note">실제 수신값만 표시합니다.</div></div></section>
+        <section class="oc-box oc-trend"><div class="oc-boxhead"><h3>수위 / 펌프 출력 트렌드</h3><label class="lm-period" for="lm-minutes">조회 구간<select id="lm-minutes" class="cursor-interaction"><option value="1">최근 1분</option><option value="5" selected>최근 5분</option><option value="15">최근 15분</option><option value="30">최근 30분</option></select></label></div><div class="oc-trendbody"><div class="oc-series" aria-label="표시 계열"><button type="button" class="cursor-interaction" data-series="level" aria-pressed="true"><span class="oc-swatch"></span>수위 추정값</button><button type="button" class="cursor-interaction" id="lm-forecast-key" data-series="forecast" aria-pressed="true" hidden><span class="oc-swatch oc-swatch-pred"></span>보드 40 s 예측</button><button type="button" class="cursor-interaction" data-series="drain" aria-pressed="true"><span class="oc-swatch oc-swatch-pwm"></span>배수 A</button><button type="button" class="cursor-interaction" data-series="fill" aria-pressed="true"><span class="oc-swatch lm-swatch-fill"></span>유입 B</button></div><svg id="lm-chart" class="oc-chart" role="img" aria-label="수신 시간 기준 실제 수위와 펌프 PWM 기록"></svg><div id="lm-tooltip" class="oc-tip" role="tooltip" hidden></div></div><div class="lm-prediction" id="lm-prediction">예측 데이터 미수신</div></section>
+      </div>
+      <section class="oc-box" id="lm-events" aria-label="실제 장치 이벤트 목록"><div class="oc-boxhead"><h3>운전 기록</h3><a id="lm-export" class="lm-export cursor-interaction" href="/api/export.csv?hours=24">24시간 CSV 내려받기</a></div><div class="oc-log-wrap"><table class="oc-log"><thead><tr><th>수신 시각</th><th>구분</th><th>장치 메시지</th></tr></thead><tbody id="lm-event-rows"><tr><td colspan="3">수신된 이벤트가 없습니다.</td></tr></tbody></table></div></section>
+      <section class="oc-box" id="lm-connection-panel" role="tabpanel" aria-labelledby="lm-tab-connection" hidden><div class="oc-boxhead"><h3>계측·연결 상태</h3><small>수신 상태 기준</small></div><dl class="lm-connection-list"><dt>웹 데이터 연결</dt><dd id="lm-web-status">연결 대기</dd><dt>수집 입력</dt><dd id="lm-input-status">—</dd><dt>장치 정보</dt><dd id="lm-device">미수신</dd><dt>마지막 센서 수신</dt><dd id="lm-sensor-at">—</dd><dt>마지막 출력 확인</dt><dd id="lm-output-at">—</dd><dt>CSV 출력 상태</dt><dd id="lm-csv-state">미확인</dd><dt>센서 품질</dt><dd id="lm-quality-full">미수신</dd></dl></section>
+    </main>
+  </div>
+  <footer class="oc-footer"><span id="lm-footer">장치 연결 전 · 측정값 없음</span><span>수신 지연 시 최종값과 현재값을 구분합니다.</span></footer>
+</div>
+<script src="/d3.min.js"></script>
+<script src="/app.js"></script>
+<script src="/live.js"></script>
+</body>
+</html>
